@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Volatility Index Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>Skill Volatility Index Dashboard</h1>
+            <p class="subtitle">Analyze your skills against global market trends and get personalized career insights</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="card upload-card">
+                    <div class="card__body">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">📄</div>
+                            <h3>Upload Your Resume</h3>
+                            <p>Drag and drop your resume file here or click to browse</p>
+                            <p class="file-info">Supports PDF, DOC, DOCX formats</p>
+                            <input type="file" id="fileInput" accept=".pdf,.doc,.docx" hidden>
+                            <button class="btn btn--primary" id="browseBtn">Browse Files</button>
+                        </div>
+                        <div class="upload-progress hidden" id="uploadProgress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <p class="progress-text" id="progressText">Uploading... 0%</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Dashboard -->
+            <section class="dashboard-section hidden" id="dashboardSection">
+                <!-- Skills Overview -->
+                <div class="skills-overview">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2>Extracted Skills Analysis</h2>
+                            <div class="skills-grid" id="skillsGrid">
+                                <!-- Skills will be dynamically populated -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Score -->
+                <div class="portfolio-score">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Overall Portfolio Volatility Score</h3>
+                            <div class="score-display">
+                                <div class="score-circle" id="portfolioScore">
+                                    <span class="score-value" id="scoreValue">0.0</span>
+                                    <span class="score-label">/10</span>
+                                </div>
+                                <div class="score-interpretation" id="scoreInterpretation">
+                                    <p>Calculating...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Market Trends Chart -->
+                <div class="trends-section">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Skill Demand Trends</h3>
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <canvas id="trendsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Industry Insights -->
+                <div class="industry-insights">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Industry Growth Insights</h3>
+                            <div class="insights-grid" id="industryGrid">
+                                <!-- Industry cards will be populated -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="recommendations-section">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Skill Recommendations</h3>
+                            <div class="recommendations-content">
+                                <div class="recommendation-category">
+                                    <h4>🔥 Trending Skills to Learn</h4>
+                                    <div class="skill-tags" id="emergingSkills">
+                                        <!-- Dynamic content -->
+                                    </div>
+                                </div>
+                                <div class="recommendation-category">
+                                    <h4>⚠️ Skills Losing Demand</h4>
+                                    <div class="skill-tags declining" id="decliningSkills">
+                                        <!-- Dynamic content -->
+                                    </div>
+                                </div>
+                                <div class="recommendation-category">
+                                    <h4>✅ Your Stable Foundation</h4>
+                                    <div class="skill-tags stable" id="stableSkills">
+                                        <!-- Dynamic content -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn--secondary" id="newAnalysisBtn">New Analysis</button>
+                    <button class="btn btn--primary" id="exportBtn">Export Results</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Export -->
+    <div class="modal hidden" id="exportModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export Analysis</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Your skill volatility analysis has been prepared for export.</p>
+                <div class="export-options">
+                    <button class="btn btn--outline btn--full-width" id="exportPDF">Download PDF Report</button>
+                    <button class="btn btn--outline btn--full-width" id="exportCSV">Download CSV Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
